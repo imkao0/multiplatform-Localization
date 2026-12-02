@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -e
+
+VERSION="${1:-1.0.0}"
+PLATFORM="${2:---all}"
+
+echo "Building multiplatform-Localization release v$VERSION for $PLATFORM..."
+
+./gradlew assembleRelease
+./buildXCFramework
+
+echo "Release build completed successfully."
