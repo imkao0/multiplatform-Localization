@@ -1,5 +1,6 @@
 plugins {
     `kotlin-dsl`
+    id("org.jetbrains.kotlin.plugin.serialization") version "2.0.0"
 }
 
 group = "com.localization.sdk"
@@ -9,7 +10,7 @@ gradlePlugin {
     plugins {
         create("locGradlePlugin") {
             id = "com.localization.sdk"
-            implementationClass = "com.localization.sdk.plugin.LocalizationPlugin"
+            implementationClass = "com.localization.sdk.locplugin.LocalizationPlugin"
             displayName = "Localization SDK Gradle Plugin"
             description = "Gradle plugin for compile-time string key codegen and translation validation"
         }
@@ -18,4 +19,5 @@ gradlePlugin {
 
 dependencies {
     compileOnly(gradleApi())
+    implementation(libs.kotlinx.serialization.cbor)
 }
