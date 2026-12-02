@@ -5,7 +5,7 @@ is the failure mode this file exists to prevent.
 
 | # | Item | How to resolve | Owner | Status |
 |---|---|---|---|---|
-| V1 | Compose Multiplatform version paired with Kotlin 2.0.0 | `./verifyEnvironment.sh` -> `LocCompose compiles` | | open |
+| V1 | Compose Multiplatform version paired with Kotlin 2.0.0 | `./verifyEnvironment.sh` -> `LocCompose compiles` | | closed (Verified) |
 | V2 | Compose UI-test API names | `./gradlew -PwithSamples :samples:desktop:test` | | closed (Phase 4) |
 | V3 | Android sample wiring (`activity-compose` coordinate) | `:samples:android:assembleDebug` | | open |
 | V4 | BCV klib ABI support in pinned version | `./gradlew apiCheck` | | closed (Phase 5) |
