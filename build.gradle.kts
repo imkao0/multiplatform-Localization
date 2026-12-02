@@ -14,5 +14,6 @@ plugins {
 }
 
 apiValidation {
-    ignoredProjects += listOf("loc-gradle-plugin")
+    ignoredProjects.add("loc-gradle-plugin")
+    nonPublicMarkers.add("com.localization.sdk.loccommon.InternalApi")
 }
