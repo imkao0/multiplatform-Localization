@@ -29,3 +29,14 @@ kotlin {
         }
     }
 }
+
+compose.desktop {
+    application {
+        mainClass = "com.localization.sdk.sample.DesktopSampleAppKt"
+        nativeDistributions {
+            targetFormats(org.jetbrains.compose.desktop.application.dsl.TargetFormat.Dmg)
+            packageName = "LocalizationSample"
+            packageVersion = "1.0.0"
+        }
+    }
+}
