@@ -1,0 +1,77 @@
+public final class com/localization/sdk/loccatalog/Base64Decoder {
+	public static final field INSTANCE Lcom/localization/sdk/loccatalog/Base64Decoder;
+	public final fun decode (Ljava/lang/String;)[B
+	public final fun decodeChunks ([Ljava/lang/String;)[B
+}
+
+public final class com/localization/sdk/loccatalog/CatalogBundle {
+	public static final field CURRENT_SCHEMA_VERSION I
+	public static final field Companion Lcom/localization/sdk/loccatalog/CatalogBundle$Companion;
+	public fun <init> (ILjava/lang/String;Ljava/util/Map;Ljava/util/Map;)V
+	public synthetic fun <init> (ILjava/lang/String;Ljava/util/Map;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun component4 ()Ljava/util/Map;
+	public final fun copy (ILjava/lang/String;Ljava/util/Map;Ljava/util/Map;)Lcom/localization/sdk/loccatalog/CatalogBundle;
+	public static synthetic fun copy$default (Lcom/localization/sdk/loccatalog/CatalogBundle;ILjava/lang/String;Ljava/util/Map;Ljava/util/Map;ILjava/lang/Object;)Lcom/localization/sdk/loccatalog/CatalogBundle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLocaleTag ()Ljava/lang/String;
+	public final fun getPlurals ()Ljava/util/Map;
+	public final fun getSchemaVersion ()I
+	public final fun getStrings ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public synthetic class com/localization/sdk/loccatalog/CatalogBundle$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/localization/sdk/loccatalog/CatalogBundle$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/localization/sdk/loccatalog/CatalogBundle;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/localization/sdk/loccatalog/CatalogBundle;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/localization/sdk/loccatalog/CatalogBundle$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/localization/sdk/loccatalog/CatalogSet {
+	public static final field Companion Lcom/localization/sdk/loccatalog/CatalogSet$Companion;
+	public fun <init> (Ljava/util/Map;)V
+	public final fun getCatalogs ()Ljava/util/Map;
+	public final fun getPlural-iGnWU6c (Ljava/lang/String;ILcom/localization/sdk/loccommon/LocaleTag;)Ljava/lang/String;
+	public final fun getPlural-iGnWU6c (Ljava/lang/String;JLcom/localization/sdk/loccommon/LocaleTag;)Ljava/lang/String;
+	public final fun getPlural-iGnWU6c (Ljava/lang/String;Lcom/localization/sdk/loccommon/PluralOperands;Lcom/localization/sdk/loccommon/LocaleTag;)Ljava/lang/String;
+	public final fun getString-VTTAgRY (Ljava/lang/String;Lcom/localization/sdk/loccommon/LocaleTag;)Ljava/lang/String;
+	public final fun getSupportedLocales ()Ljava/util/Set;
+}
+
+public final class com/localization/sdk/loccatalog/CatalogSet$Companion {
+	public final fun decodeBundle ([B)Lcom/localization/sdk/loccatalog/CatalogBundle;
+	public final fun fromBase64Chunks (Ljava/util/Map;)Lcom/localization/sdk/loccatalog/CatalogSet;
+	public final fun fromCborBundles (Ljava/util/List;)Lcom/localization/sdk/loccatalog/CatalogSet;
+	public final fun getEMPTY ()Lcom/localization/sdk/loccatalog/CatalogSet;
+}
+
+public final class com/localization/sdk/loccatalog/Greeting {
+	public fun <init> ()V
+	public final fun greet ()Ljava/lang/String;
+}
+
+public final class com/localization/sdk/loccatalog/JVMPlatform : com/localization/sdk/loccatalog/Platform {
+	public fun <init> ()V
+	public fun getName ()Ljava/lang/String;
+}
+
+public abstract interface class com/localization/sdk/loccatalog/Platform {
+	public abstract fun getName ()Ljava/lang/String;
+}
+
+public final class com/localization/sdk/loccatalog/Platform_desktopKt {
+	public static final fun getPlatform ()Lcom/localization/sdk/loccatalog/Platform;
+}
+

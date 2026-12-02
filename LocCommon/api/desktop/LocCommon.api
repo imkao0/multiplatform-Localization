@@ -1,0 +1,187 @@
+public final class com/localization/sdk/loccommon/BidiIsolation {
+	public static final field FSI Ljava/lang/String;
+	public static final field INSTANCE Lcom/localization/sdk/loccommon/BidiIsolation;
+	public static final field LTI Ljava/lang/String;
+	public static final field PDI Ljava/lang/String;
+	public static final field RTI Ljava/lang/String;
+	public final fun isolate (Ljava/lang/String;Lcom/localization/sdk/loccommon/Direction;)Ljava/lang/String;
+}
+
+public final class com/localization/sdk/loccommon/Direction : java/lang/Enum {
+	public static final field LTR Lcom/localization/sdk/loccommon/Direction;
+	public static final field RTL Lcom/localization/sdk/loccommon/Direction;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun isLtr ()Z
+	public final fun isRtl ()Z
+	public static fun valueOf (Ljava/lang/String;)Lcom/localization/sdk/loccommon/Direction;
+	public static fun values ()[Lcom/localization/sdk/loccommon/Direction;
+}
+
+public final class com/localization/sdk/loccommon/Greeting {
+	public fun <init> ()V
+	public final fun greet ()Ljava/lang/String;
+}
+
+public final class com/localization/sdk/loccommon/JVMPlatform : com/localization/sdk/loccommon/Platform {
+	public fun <init> ()V
+	public fun getName ()Ljava/lang/String;
+}
+
+public final class com/localization/sdk/loccommon/LocaleDirection {
+	public static final field INSTANCE Lcom/localization/sdk/loccommon/LocaleDirection;
+	public final fun of (Lcom/localization/sdk/loccommon/LocaleTag;)Lcom/localization/sdk/loccommon/Direction;
+}
+
+public final class com/localization/sdk/loccommon/LocaleFallback {
+	public static final field INSTANCE Lcom/localization/sdk/loccommon/LocaleFallback;
+	public final fun chainFor (Lcom/localization/sdk/loccommon/LocaleTag;)Ljava/util/List;
+	public final fun parentOf (Lcom/localization/sdk/loccommon/LocaleTag;)Lcom/localization/sdk/loccommon/LocaleTag;
+}
+
+public final class com/localization/sdk/loccommon/LocaleMatcher {
+	public static final field INSTANCE Lcom/localization/sdk/loccommon/LocaleMatcher;
+	public final fun bestMatch (Ljava/util/List;Ljava/util/Set;Lcom/localization/sdk/loccommon/LocaleTag;)Lcom/localization/sdk/loccommon/LocaleTag;
+}
+
+public final class com/localization/sdk/loccommon/LocaleResolver {
+	public static final field INSTANCE Lcom/localization/sdk/loccommon/LocaleResolver;
+	public final fun resolve (Lcom/localization/sdk/loccommon/LocaleTag;Lcom/localization/sdk/loccommon/LocaleTag;Ljava/util/List;Ljava/util/Set;Lcom/localization/sdk/loccommon/LocaleTag;)Lcom/localization/sdk/loccommon/LocaleTag;
+	public static synthetic fun resolve$default (Lcom/localization/sdk/loccommon/LocaleResolver;Lcom/localization/sdk/loccommon/LocaleTag;Lcom/localization/sdk/loccommon/LocaleTag;Ljava/util/List;Ljava/util/Set;Lcom/localization/sdk/loccommon/LocaleTag;ILjava/lang/Object;)Lcom/localization/sdk/loccommon/LocaleTag;
+}
+
+public final class com/localization/sdk/loccommon/LocaleTag : java/lang/Comparable {
+	public static final field Companion Lcom/localization/sdk/loccommon/LocaleTag$Companion;
+	public static final field ROOT_LANGUAGE Ljava/lang/String;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun compareTo (Lcom/localization/sdk/loccommon/LocaleTag;)I
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)Lcom/localization/sdk/loccommon/LocaleTag;
+	public static synthetic fun copy$default (Lcom/localization/sdk/loccommon/LocaleTag;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lcom/localization/sdk/loccommon/LocaleTag;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExtensions ()Ljava/util/Map;
+	public final fun getLanguage ()Ljava/lang/String;
+	public final fun getRegion ()Ljava/lang/String;
+	public final fun getScript ()Ljava/lang/String;
+	public final fun getTag ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isRoot ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/localization/sdk/loccommon/LocaleTag$Companion {
+	public final fun getROOT ()Lcom/localization/sdk/loccommon/LocaleTag;
+	public final fun parse (Ljava/lang/String;)Lcom/localization/sdk/loccommon/LocaleTag;
+	public final fun parseOrNull (Ljava/lang/String;)Lcom/localization/sdk/loccommon/LocaleTag;
+}
+
+public abstract interface class com/localization/sdk/loccommon/LocalizationCatalog {
+	public abstract fun getLocale ()Lcom/localization/sdk/loccommon/LocaleTag;
+	public abstract fun getPlural-XpKyNkU (Ljava/lang/String;Lcom/localization/sdk/loccommon/PluralCategory;)Ljava/lang/String;
+	public abstract fun getString-GxK1qiM (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public abstract interface class com/localization/sdk/loccommon/Platform {
+	public abstract fun getName ()Ljava/lang/String;
+}
+
+public final class com/localization/sdk/loccommon/Platform_desktopKt {
+	public static final fun getPlatform ()Lcom/localization/sdk/loccommon/Platform;
+}
+
+public final class com/localization/sdk/loccommon/PluralCategory : java/lang/Enum {
+	public static final field Companion Lcom/localization/sdk/loccommon/PluralCategory$Companion;
+	public static final field FEW Lcom/localization/sdk/loccommon/PluralCategory;
+	public static final field MANY Lcom/localization/sdk/loccommon/PluralCategory;
+	public static final field ONE Lcom/localization/sdk/loccommon/PluralCategory;
+	public static final field OTHER Lcom/localization/sdk/loccommon/PluralCategory;
+	public static final field TWO Lcom/localization/sdk/loccommon/PluralCategory;
+	public static final field ZERO Lcom/localization/sdk/loccommon/PluralCategory;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/localization/sdk/loccommon/PluralCategory;
+	public static fun values ()[Lcom/localization/sdk/loccommon/PluralCategory;
+}
+
+public final class com/localization/sdk/loccommon/PluralCategory$Companion {
+	public final fun fromNameOrNull (Ljava/lang/String;)Lcom/localization/sdk/loccommon/PluralCategory;
+}
+
+public final class com/localization/sdk/loccommon/PluralKey {
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/localization/sdk/loccommon/PluralKey;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getKey ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/localization/sdk/loccommon/PluralOperands {
+	public static final field Companion Lcom/localization/sdk/loccommon/PluralOperands$Companion;
+	public fun <init> (DJIIJJI)V
+	public synthetic fun <init> (DJIIJJIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()D
+	public final fun component2 ()J
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()J
+	public final fun component6 ()J
+	public final fun component7 ()I
+	public final fun copy (DJIIJJI)Lcom/localization/sdk/loccommon/PluralOperands;
+	public static synthetic fun copy$default (Lcom/localization/sdk/loccommon/PluralOperands;DJIIJJIILjava/lang/Object;)Lcom/localization/sdk/loccommon/PluralOperands;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getE ()I
+	public final fun getF ()J
+	public final fun getI ()J
+	public final fun getN ()D
+	public final fun getT ()J
+	public final fun getV ()I
+	public final fun getW ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/localization/sdk/loccommon/PluralOperands$Companion {
+	public final fun from (D)Lcom/localization/sdk/loccommon/PluralOperands;
+	public final fun from (I)Lcom/localization/sdk/loccommon/PluralOperands;
+	public final fun from (J)Lcom/localization/sdk/loccommon/PluralOperands;
+	public final fun fromDecimalString (Ljava/lang/String;)Lcom/localization/sdk/loccommon/PluralOperands;
+}
+
+public final class com/localization/sdk/loccommon/PluralRules {
+	public static final field INSTANCE Lcom/localization/sdk/loccommon/PluralRules;
+	public final fun categoryFor (Lcom/localization/sdk/loccommon/LocaleTag;D)Lcom/localization/sdk/loccommon/PluralCategory;
+	public final fun categoryFor (Lcom/localization/sdk/loccommon/LocaleTag;I)Lcom/localization/sdk/loccommon/PluralCategory;
+	public final fun categoryFor (Lcom/localization/sdk/loccommon/LocaleTag;J)Lcom/localization/sdk/loccommon/PluralCategory;
+	public final fun categoryFor (Lcom/localization/sdk/loccommon/LocaleTag;Lcom/localization/sdk/loccommon/PluralOperands;)Lcom/localization/sdk/loccommon/PluralCategory;
+	public final fun categoryFor (Lcom/localization/sdk/loccommon/LocaleTag;Ljava/lang/String;)Lcom/localization/sdk/loccommon/PluralCategory;
+}
+
+public final class com/localization/sdk/loccommon/StringKey {
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/localization/sdk/loccommon/StringKey;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getKey ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/localization/sdk/loccommon/utils/CommonFlow : kotlinx/coroutines/flow/Flow {
+	public fun <init> (Lkotlinx/coroutines/flow/Flow;)V
+	public fun collect (Lkotlinx/coroutines/flow/FlowCollector;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun observe (Lkotlin/jvm/functions/Function1;)Ljava/lang/AutoCloseable;
+}
+

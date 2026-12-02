@@ -13,6 +13,8 @@ val sharedCompileSdk: Int by rootProject.extra
 val javaVersion: JavaVersion by rootProject.extra
 
 kotlin {
+    explicitApi()
+
     androidTarget {
         @OptIn(ExperimentalKotlinGradlePluginApi::class)
         compilerOptions {

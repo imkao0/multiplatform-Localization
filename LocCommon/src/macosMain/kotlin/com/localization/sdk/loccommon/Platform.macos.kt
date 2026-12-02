@@ -1,7 +1,7 @@
 package com.localization.sdk.loccommon
 
-class MacOSPlatform : Platform {
-    override val name: String = "MacOS"
+public class MacOSPlatform: Platform {
+    override val name: String = "macOS"
 }
 
-actual fun getPlatform(): Platform = MacOSPlatform()
+public actual fun getPlatform(): Platform = MacOSPlatform()
