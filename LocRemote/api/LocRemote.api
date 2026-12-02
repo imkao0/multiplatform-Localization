@@ -1,0 +1,18 @@
+public final class com/localization/sdk/locremote/AndroidPlatform : com/localization/sdk/locremote/Platform {
+	public fun <init> ()V
+	public fun getName ()Ljava/lang/String;
+}
+
+public final class com/localization/sdk/locremote/Greeting {
+	public fun <init> ()V
+	public final fun greet ()Ljava/lang/String;
+}
+
+public abstract interface class com/localization/sdk/locremote/Platform {
+	public abstract fun getName ()Ljava/lang/String;
+}
+
+public final class com/localization/sdk/locremote/Platform_androidKt {
+	public static final fun getPlatform ()Lcom/localization/sdk/locremote/Platform;
+}
+

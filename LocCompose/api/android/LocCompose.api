@@ -1,0 +1,11 @@
+public final class com/localization/sdk/loccompose/LocalizationProviderKt {
+	public static final fun LocalizationProvider (Lcom/localization/sdk/loccore/LocalizationInjection;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun getLocalLocalization ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public final class com/localization/sdk/loccompose/LocalizedStringsKt {
+	public static final fun localizedPlural-A4m32QQ (Ljava/lang/String;I[Ljava/lang/Object;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
+	public static final fun localizedPlural-A4m32QQ (Ljava/lang/String;J[Ljava/lang/Object;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
+	public static final fun localizedString-pb8_W5U (Ljava/lang/String;[Ljava/lang/Object;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
+}
+
