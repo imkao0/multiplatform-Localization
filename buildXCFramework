@@ -1,22 +1,12 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -e
 
-# Variables
-bold=$(tput bold)
-endBold=$(tput sgr0)
+export JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
 
-# Scripts
-echo "${bold}Start cleanAll Task${endBold}"
-./gradlew cleanAll
-echo "${bold}cleanAll task completed.${endBold}"
+echo "=== Building XCFrameworks for Localization SDK Modules ==="
+./gradlew -PwithSamples :LocCommon:assembleLocCommonReleaseXCFramework
+./gradlew -PwithSamples :LocCatalog:assembleLocCatalogReleaseXCFramework
+./gradlew -PwithSamples :LocCore:assembleLocCoreReleaseXCFramework
+./gradlew -PwithSamples :LocCompose:assembleLocComposeReleaseXCFramework
 
-echo "${bold}Start assembleDBReleaseXCFramework Task${endBold}"
-./gradlew :DB:assembleDBReleaseXCFramework
-echo "${bold}cleanAll task completed.${endBold}"
-
-echo "${bold}Start assembleNetworkReleaseXCFramework Task${endBold}"
-./gradlew :Network:assembleNetworkReleaseXCFramework
-echo "${bold}cleanAll task completed.${endBold}"
-
-echo "${bold}Start assembleCoreReleaseXCFramework Task${endBold}"
-./gradlew :Core:assembleCoreReleaseXCFramework
-echo "${bold}cleanAll task completed.${endBold}"
+echo "=== XCFrameworks Built Successfully ==="

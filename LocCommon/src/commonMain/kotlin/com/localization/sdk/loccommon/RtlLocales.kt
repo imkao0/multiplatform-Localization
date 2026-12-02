@@ -7,7 +7,7 @@ internal object RtlLocales {
     )
 
     val RTL_LANGUAGES: Set<String> = setOf(
-        "ar", "he", "fa", "ur", "ps", "dv", "yi", "ckb", "ks", "ug", "sd"
+        "ar", "he", "fa", "ur", "ps", "dv", "nqo", "yi", "ckb", "ks", "ug", "sd"
     )
 
     val REGION_RTL_OVERRIDES: Map<String, Boolean> = mapOf(

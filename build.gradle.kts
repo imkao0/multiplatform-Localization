@@ -7,7 +7,9 @@ buildscript {
 }
 
 plugins {
+    alias(libs.plugins.androidApplication).apply(false)
     alias(libs.plugins.androidLibrary).apply(false)
+    alias(libs.plugins.kotlinAndroid).apply(false)
     alias(libs.plugins.kotlinMultiplatform).apply(false)
     alias(libs.plugins.realm).apply(false)
     alias(libs.plugins.binaryCompatibilityValidator)
@@ -15,5 +17,7 @@ plugins {
 
 apiValidation {
     ignoredProjects.add("loc-gradle-plugin")
+    ignoredProjects.add("desktop")
+    ignoredProjects.add("android")
     nonPublicMarkers.add("com.localization.sdk.loccommon.InternalApi")
 }
