@@ -5,6 +5,8 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidLibrary)
+    alias(libs.plugins.composeMultiplatform)
+    alias(libs.plugins.composeCompiler)
 }
 
 val sharedMinSdk: Int by rootProject.extra
@@ -13,6 +15,13 @@ val javaVersion: JavaVersion by rootProject.extra
 
 kotlin {
     androidTarget {
+        @OptIn(ExperimentalKotlinGradlePluginApi::class)
+        compilerOptions {
+            jvmTarget.set(JvmTarget.fromTarget(javaVersion.toString()))
+        }
+    }
+
+    jvm("desktop") {
         @OptIn(ExperimentalKotlinGradlePluginApi::class)
         compilerOptions {
             jvmTarget.set(JvmTarget.fromTarget(javaVersion.toString()))
@@ -37,7 +46,8 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(projects.locCommon)
-            implementation(projects.locCore)
+            api(projects.locCore)
+            implementation(libs.compose.runtime)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
@@ -48,6 +58,7 @@ kotlin {
 android {
     namespace = "com.localization.sdk.loccompose"
     compileSdk = sharedCompileSdk
+    buildToolsVersion = "34.0.0"
     defaultConfig {
         minSdk = sharedMinSdk
     }
