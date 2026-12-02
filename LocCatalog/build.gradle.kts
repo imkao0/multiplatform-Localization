@@ -5,6 +5,7 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidLibrary)
+    alias(libs.plugins.kotlinSerialization)
 }
 
 val sharedMinSdk: Int by rootProject.extra
@@ -36,7 +37,8 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            implementation(projects.locCommon)
+            api(projects.locCommon)
+            implementation(libs.kotlinx.serialization.cbor)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
