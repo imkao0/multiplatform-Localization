@@ -9,6 +9,12 @@ public final class com/localization/sdk/loccore/AndroidPlatform : com/localizati
 	public fun getName ()Ljava/lang/String;
 }
 
+public final class com/localization/sdk/loccore/AndroidResourceStringSource : com/localization/sdk/loccore/StringSource {
+	public fun <init> (Landroid/content/res/Resources;Ljava/lang/String;)V
+	public fun getPlural-iGnWU6c (Ljava/lang/String;ILcom/localization/sdk/loccommon/LocaleTag;)Ljava/lang/String;
+	public fun getString-VTTAgRY (Ljava/lang/String;Lcom/localization/sdk/loccommon/LocaleTag;)Ljava/lang/String;
+}
+
 public final class com/localization/sdk/loccore/AndroidSystemLocaleProvider : com/localization/sdk/loccore/SystemLocaleProvider {
 	public fun <init> ()V
 	public fun getPerAppLocale ()Lcom/localization/sdk/loccommon/LocaleTag;
@@ -87,10 +93,16 @@ public final class com/localization/sdk/loccore/Platform_androidKt {
 	public static final fun getPlatform ()Lcom/localization/sdk/loccore/Platform;
 }
 
+public abstract interface class com/localization/sdk/loccore/StringSource {
+	public abstract fun getPlural-iGnWU6c (Ljava/lang/String;ILcom/localization/sdk/loccommon/LocaleTag;)Ljava/lang/String;
+	public abstract fun getString-VTTAgRY (Ljava/lang/String;Lcom/localization/sdk/loccommon/LocaleTag;)Ljava/lang/String;
+}
+
 public final class com/localization/sdk/loccore/StringsManager {
-	public fun <init> (Lcom/localization/sdk/loccatalog/CatalogSet;Lcom/localization/sdk/loccore/LocaleManager;Lcom/localization/sdk/loccore/MissingKeyPolicy;Lcom/localization/sdk/loccore/MissingKeyListener;)V
-	public synthetic fun <init> (Lcom/localization/sdk/loccatalog/CatalogSet;Lcom/localization/sdk/loccore/LocaleManager;Lcom/localization/sdk/loccore/MissingKeyPolicy;Lcom/localization/sdk/loccore/MissingKeyListener;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lcom/localization/sdk/loccatalog/CatalogSet;Lcom/localization/sdk/loccore/LocaleManager;Lcom/localization/sdk/loccore/MissingKeyPolicy;Lcom/localization/sdk/loccore/MissingKeyListener;Lcom/localization/sdk/loccore/StringSource;)V
+	public synthetic fun <init> (Lcom/localization/sdk/loccatalog/CatalogSet;Lcom/localization/sdk/loccore/LocaleManager;Lcom/localization/sdk/loccore/MissingKeyPolicy;Lcom/localization/sdk/loccore/MissingKeyListener;Lcom/localization/sdk/loccore/StringSource;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getCatalogSet ()Lcom/localization/sdk/loccatalog/CatalogSet;
+	public final fun getLegacySource ()Lcom/localization/sdk/loccore/StringSource;
 	public final fun getLocaleManager ()Lcom/localization/sdk/loccore/LocaleManager;
 	public final fun getMissingKeyListener ()Lcom/localization/sdk/loccore/MissingKeyListener;
 	public final fun getMissingKeyPolicy ()Lcom/localization/sdk/loccore/MissingKeyPolicy;

@@ -18,13 +18,22 @@ public class StringsManager(
     public val catalogSet: CatalogSet,
     public val localeManager: LocaleManager,
     public val missingKeyPolicy: MissingKeyPolicy = MissingKeyPolicy.SENTINEL,
-    public val missingKeyListener: MissingKeyListener? = null
+    public val missingKeyListener: MissingKeyListener? = null,
+    public val legacySource: StringSource? = null
 ) {
 
     public fun getString(key: StringKey, vararg args: Any?): String {
         val currentLocale = localeManager.currentLocale
-        val rawPattern = catalogSet.getString(key, currentLocale)
 
+        // 1. Primary: Compiled CatalogSet
+        var rawPattern = catalogSet.getString(key, currentLocale)
+
+        // 2. Strangler Fallback: Legacy StringSource (unmigrated keys)
+        if (rawPattern == null && legacySource != null) {
+            rawPattern = legacySource.getString(key, currentLocale)
+        }
+
+        // 3. Missing Key Policy
         if (rawPattern == null) {
             missingKeyListener?.onMissingKey(key.key, currentLocale)
             return when (missingKeyPolicy) {
@@ -38,8 +47,16 @@ public class StringsManager(
 
     public fun getPlural(key: PluralKey, count: Int, vararg args: Any?): String {
         val currentLocale = localeManager.currentLocale
-        val rawPattern = catalogSet.getPlural(key, count, currentLocale)
 
+        // 1. Primary: Compiled CatalogSet
+        var rawPattern = catalogSet.getPlural(key, count, currentLocale)
+
+        // 2. Strangler Fallback: Legacy StringSource (unmigrated keys)
+        if (rawPattern == null && legacySource != null) {
+            rawPattern = legacySource.getPlural(key, count, currentLocale)
+        }
+
+        // 3. Missing Key Policy
         if (rawPattern == null) {
             missingKeyListener?.onMissingKey(key.key, currentLocale)
             return when (missingKeyPolicy) {
@@ -52,17 +69,6 @@ public class StringsManager(
     }
 
     public fun getPlural(key: PluralKey, count: Long, vararg args: Any?): String {
-        val currentLocale = localeManager.currentLocale
-        val rawPattern = catalogSet.getPlural(key, count, currentLocale)
-
-        if (rawPattern == null) {
-            missingKeyListener?.onMissingKey(key.key, currentLocale)
-            return when (missingKeyPolicy) {
-                MissingKeyPolicy.SENTINEL -> "!!${key.key}!!"
-                MissingKeyPolicy.THROW -> throw IllegalArgumentException("Missing translation plural key '${key.key}' for locale '${currentLocale.tag}'")
-            }
-        }
-
-        return MessageFormat.format(rawPattern, *args)
+        return getPlural(key, count.toInt(), *args)
     }
 }
