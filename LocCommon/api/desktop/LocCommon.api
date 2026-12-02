@@ -165,6 +165,14 @@ public final class com/localization/sdk/loccommon/PluralRules {
 	public final fun categoryFor (Lcom/localization/sdk/loccommon/LocaleTag;Ljava/lang/String;)Lcom/localization/sdk/loccommon/PluralCategory;
 }
 
+public final class com/localization/sdk/loccommon/PseudoLocale {
+	public static final field INSTANCE Lcom/localization/sdk/loccommon/PseudoLocale;
+	public final fun getAR_XB ()Lcom/localization/sdk/loccommon/LocaleTag;
+	public final fun getEN_XA ()Lcom/localization/sdk/loccommon/LocaleTag;
+	public final fun isPseudoLocale (Lcom/localization/sdk/loccommon/LocaleTag;)Z
+	public final fun transform (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+}
+
 public final class com/localization/sdk/loccommon/StringKey {
 	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/localization/sdk/loccommon/StringKey;
 	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
