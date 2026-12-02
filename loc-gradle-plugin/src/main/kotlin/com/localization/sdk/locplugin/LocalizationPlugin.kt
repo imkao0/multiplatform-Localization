@@ -35,5 +35,7 @@ public class LocalizationPlugin : Plugin<Project> {
                 project.file("${outputDir.path}/BundledCatalog.kt").writeText(bundledCode)
             }
         }
+
+        project.tasks.register("inventoryStrings", InventoryStringsTask::class.java)
     }
 }
