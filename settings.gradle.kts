@@ -22,3 +22,7 @@ include(":LocRemote")
 include(":LocCore")
 include(":LocCompose")
 include(":loc-gradle-plugin")
+
+if (extra.has("withSamples") || providers.gradleProperty("withSamples").isPresent) {
+    include(":samples:desktop")
+}

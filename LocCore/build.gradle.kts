@@ -19,6 +19,13 @@ kotlin {
         }
     }
 
+    jvm("desktop") {
+        @OptIn(ExperimentalKotlinGradlePluginApi::class)
+        compilerOptions {
+            jvmTarget.set(JvmTarget.fromTarget(javaVersion.toString()))
+        }
+    }
+
     val xcf = XCFramework()
     listOf(
         iosX64(),
@@ -48,6 +55,7 @@ kotlin {
 android {
     namespace = "com.localization.sdk.loccore"
     compileSdk = sharedCompileSdk
+    buildToolsVersion = "34.0.0"
     defaultConfig {
         minSdk = sharedMinSdk
     }

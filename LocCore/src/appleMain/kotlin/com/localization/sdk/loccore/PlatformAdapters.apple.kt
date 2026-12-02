@@ -11,7 +11,7 @@ public class AppleSystemLocaleProvider : SystemLocaleProvider {
     override fun getSystemPreferences(): List<LocaleTag> {
         val prefs = mutableListOf<LocaleTag>()
         val languages = NSLocale.preferredLanguages
-        for (i in 0 until languages.size.toInt()) {
+        for (i in languages.indices) {
             val langStr = languages[i] as? String ?: continue
             val parsed = LocaleTag.parseOrNull(langStr) ?: continue
             prefs.add(parsed)
