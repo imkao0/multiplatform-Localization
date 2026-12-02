@@ -3,6 +3,26 @@ public final class com/localization/sdk/locremote/AndroidPlatform : com/localiza
 	public fun getName ()Ljava/lang/String;
 }
 
+public final class com/localization/sdk/locremote/CatalogOverlay {
+	public fun <init> (Ljava/lang/String;JILjava/util/Map;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;JILjava/util/Map;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()J
+	public final fun component3 ()I
+	public final fun component4 ()Ljava/util/Map;
+	public final fun component5 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;JILjava/util/Map;Ljava/util/Map;)Lcom/localization/sdk/locremote/CatalogOverlay;
+	public static synthetic fun copy$default (Lcom/localization/sdk/locremote/CatalogOverlay;Ljava/lang/String;JILjava/util/Map;Ljava/util/Map;ILjava/lang/Object;)Lcom/localization/sdk/locremote/CatalogOverlay;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLocaleTag ()Ljava/lang/String;
+	public final fun getMinAppVersion ()I
+	public final fun getPlurals ()Ljava/util/Map;
+	public final fun getStrings ()Ljava/util/Map;
+	public final fun getVersion ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class com/localization/sdk/locremote/Greeting {
 	public fun <init> ()V
 	public final fun greet ()Ljava/lang/String;
@@ -14,5 +34,10 @@ public abstract interface class com/localization/sdk/locremote/Platform {
 
 public final class com/localization/sdk/locremote/Platform_androidKt {
 	public static final fun getPlatform ()Lcom/localization/sdk/locremote/Platform;
+}
+
+public final class com/localization/sdk/locremote/RemoteCatalogLoader {
+	public static final field INSTANCE Lcom/localization/sdk/locremote/RemoteCatalogLoader;
+	public final fun applyOverlay (Lcom/localization/sdk/loccatalog/CatalogSet;Lcom/localization/sdk/locremote/CatalogOverlay;)Lcom/localization/sdk/loccatalog/CatalogSet;
 }
 

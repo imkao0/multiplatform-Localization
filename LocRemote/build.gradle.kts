@@ -5,7 +5,7 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidLibrary)
-    kotlin("plugin.serialization") version libs.versions.kotlin
+    alias(libs.plugins.kotlinSerialization)
 }
 
 val sharedMinSdk: Int by rootProject.extra
@@ -13,7 +13,16 @@ val sharedCompileSdk: Int by rootProject.extra
 val javaVersion: JavaVersion by rootProject.extra
 
 kotlin {
+    explicitApi()
+
     androidTarget {
+        @OptIn(ExperimentalKotlinGradlePluginApi::class)
+        compilerOptions {
+            jvmTarget.set(JvmTarget.fromTarget(javaVersion.toString()))
+        }
+    }
+
+    jvm("desktop") {
         @OptIn(ExperimentalKotlinGradlePluginApi::class)
         compilerOptions {
             jvmTarget.set(JvmTarget.fromTarget(javaVersion.toString()))
@@ -60,6 +69,7 @@ kotlin {
 android {
     namespace = "com.localization.sdk.locremote"
     compileSdk = sharedCompileSdk
+    buildToolsVersion = "34.0.0"
     defaultConfig {
         minSdk = sharedMinSdk
     }
