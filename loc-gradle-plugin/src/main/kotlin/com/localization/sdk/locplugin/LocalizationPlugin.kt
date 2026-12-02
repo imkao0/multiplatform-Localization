@@ -37,5 +37,21 @@ public class LocalizationPlugin : Plugin<Project> {
         }
 
         project.tasks.register("inventoryStrings", InventoryStringsTask::class.java)
+
+        project.tasks.register("exportXliff") {
+            group = "localization"
+            description = "Exports string resources to XLIFF 1.2 XML files for TMS backends"
+            doLast {
+                val resDir = project.file("src/main/res/values")
+                if (!resDir.exists()) return@doLast
+
+                val defaultCatalog = AndroidXmlParser.parseValuesDirectory(resDir, "en")
+                val xliffXml = XliffTool.exportToXliff(defaultCatalog, targetLocaleTag = "fr")
+                val exportDir = project.file("build/outputs/xliff")
+                exportDir.mkdirs()
+                project.file("${exportDir.path}/strings-fr.xliff").writeText(xliffXml)
+                project.logger.lifecycle("[LocPlugin] Exported XLIFF 1.2 to ${exportDir.path}/strings-fr.xliff")
+            }
+        }
     }
 }
