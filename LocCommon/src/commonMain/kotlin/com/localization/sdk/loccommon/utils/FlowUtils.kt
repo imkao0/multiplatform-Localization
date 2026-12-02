@@ -7,8 +7,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 
-class CommonFlow<T>(private val origin: Flow<T>) : Flow<T> by origin {
-    fun observe(block: (T) -> Unit): AutoCloseable {
+public class CommonFlow<T>(private val origin: Flow<T>) : Flow<T> by origin {
+    public fun observe(block: (T) -> Unit): AutoCloseable {
         val job = Job()
 
         onEach {
