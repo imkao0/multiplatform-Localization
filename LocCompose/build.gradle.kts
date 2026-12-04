@@ -7,11 +7,16 @@ plugins {
     alias(libs.plugins.androidLibrary)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    `maven-publish`
 }
 
 val sharedMinSdk: Int by rootProject.extra
 val sharedCompileSdk: Int by rootProject.extra
 val javaVersion: JavaVersion by rootProject.extra
+val coreVersion = providers.gradleProperty("core.version").orElse("1.0.0").get()
+
+group = "com.localization.sdk"
+version = coreVersion
 
 kotlin {
     explicitApi()
@@ -67,5 +72,33 @@ android {
     compileOptions {
         sourceCompatibility = javaVersion
         targetCompatibility = javaVersion
+    }
+}
+
+publishing {
+    publications.withType<MavenPublication> {
+        pom {
+            name.set("LocCompose")
+            description.set("Kotlin Multiplatform Localization SDK - LocCompose Integration")
+            url.set("https://github.com/localization-sdk/multiplatform-Localization")
+            licenses {
+                license {
+                    name.set("The Apache License, Version 2.0")
+                    url.set("http://www.apache.org/licenses/LICENSE-2.0.txt")
+                }
+            }
+            developers {
+                developer {
+                    id.set("maintainers")
+                    name.set("Localization SDK Maintainers")
+                    email.set("code@localization.sdk")
+                }
+            }
+            scm {
+                connection.set("scm:git:git://github.com/localization-sdk/multiplatform-Localization.git")
+                developerConnection.set("scm:git:ssh://github.com/localization-sdk/multiplatform-Localization.git")
+                url.set("https://github.com/localization-sdk/multiplatform-Localization")
+            }
+        }
     }
 }
