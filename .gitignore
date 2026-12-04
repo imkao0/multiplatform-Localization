@@ -1,11 +1,21 @@
-*.iml
-.gradle
-.idea
-.kotlin
-.DS_Store
-build
-captures
-.externalNativeBuild
-.cxx
+# Local configuration & Android SDK paths
 local.properties
-xcuserdata
+
+# Gradle & Build outputs
+.gradle/
+build/
+**/build/
+.kotlin/
+
+# IDE files
+*.iml
+.idea/
+.DS_Store
+xcuserdata/
+
+# Caches & temporary logs
+.artifacts/
+*.log
+captures/
+.externalNativeBuild/
+.cxx/
