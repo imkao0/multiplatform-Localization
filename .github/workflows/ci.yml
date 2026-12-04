@@ -1,0 +1,42 @@
+name: CI & Verification Suite
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ '*.*.*' ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    name: Run SDK Verification & Purity Checks
+    runs-on: macos-14
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verify Purity (commonMain)
+        run: python3 buildTools/checkPurity.py
+
+      - name: Verify CLDR Freshness
+        run: |
+          python3 cldr/generate.py --check
+          python3 cldr/generate_plurals.py --check
+          python3 cldr/generate_direction.py --check
+
+      - name: Run Full Environment Verification
+        run: ./buildTools/verifyEnvironment.sh
+
+      - name: Verify XCFramework Assembly
+        run: ./buildTools/buildXCFramework.sh
