@@ -28,22 +28,20 @@ The **Localization SDK** provides a single, pure Kotlin decision engine for mult
 
 ## Architecture & Modules
 
-| Module | Coordinate | Description |
-|---|---|---|
-| **`LocCommon`** | `com.localization.sdk:LocCommon` | Pure Kotlin BCP-47 tag model (`LocaleTag`), CLDR fallback chains (`LocaleFallback`), plural category rules (`PluralRules`), direction (`LocaleDirection`), and pseudo-locales (`PseudoLocale`). |
-| **`LocCatalog`** | `com.localization.sdk:LocCatalog` | CBOR catalog schema (`CatalogBundle`), Base64 chunk decoder, and in-memory multi-locale lookup engine (`CatalogSet`). |
-| **`LocCore`** | `com.localization.sdk:LocCore` | SDK facade container (`LocalizationInjection`), positional parameter formatting (`MessageFormat`), active locale state flow (`LocaleManager`), resolution facade (`StringsManager`), and platform ports. |
-| **`LocCompose`** | `com.localization.sdk:LocCompose` | Compose Multiplatform provider (`LocalizationProvider`) and composable accessors (`localizedString`, `localizedPlural`). |
-| **`LocRemote`** | `com.localization.sdk:LocRemote` | Optional OTA (Over-The-Air) remote translation overlay loader with zero core network dependency. |
-| **`locPlugin`** | `com.localization.sdk` | Gradle plugin for Android XML qualifier normalization, translation validation (`%1$s`), catalog compilation, and `L10n.kt` codegen. |
+| Module | Coordinate | Included Transitively | Description |
+|---|---|---|---|
+| **`LocCompose`** | `com.localization.sdk:LocCompose` | **`LocCore` + `LocCatalog` + `LocCommon`** | Umbrella dependency for Compose Multiplatform apps (`LocalizationProvider`, `localizedString`). |
+| **`LocCore`** | `com.localization.sdk:LocCore` | **`LocCatalog` + `LocCommon`** | Umbrella dependency for Standard Kotlin / KMP apps (`LocalizationInjection`, `StringsManager`). |
+| **`LocRemote`** | `com.localization.sdk:LocRemote` | (Optional) | Optional OTA (Over-The-Air) remote translation overlay loader. |
+| **`locPlugin`** | `com.localization.sdk` | N/A (Gradle Plugin) | Gradle plugin for XML qualification, translation validation (`%1$s`), and `L10n.kt` codegen. |
 
 ---
 
 ## Installation & Setup
 
-### 1. Gradle Plugin & Dependencies
+### 1. Gradle Plugin & Dependency
 
-Add the plugin and dependencies to `build.gradle.kts`:
+In your `build.gradle.kts`, apply the plugin and include the single umbrella dependency matching your project type:
 
 ```kotlin
 plugins {
@@ -53,10 +51,11 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("com.localization.sdk:LocCommon:1.0.0")
-            implementation("com.localization.sdk:LocCatalog:1.0.0")
-            implementation("com.localization.sdk:LocCore:1.0.0")
+            // For Compose Multiplatform projects (Transitively includes LocCore, LocCatalog, and LocCommon):
             implementation("com.localization.sdk:LocCompose:1.0.0")
+
+            // OR for Standard Kotlin / KMP projects without Compose:
+            // implementation("com.localization.sdk:LocCore:1.0.0")
         }
     }
 }

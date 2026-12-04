@@ -51,7 +51,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(projects.locCommon)
-            implementation(projects.locCatalog)
+            api(projects.locCatalog)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
