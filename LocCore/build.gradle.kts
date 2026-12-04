@@ -73,11 +73,21 @@ android {
 }
 
 publishing {
+    repositories {
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/imkao0/multiplatform-Localization")
+            credentials {
+                username = System.getenv("GITHUB_ACTOR") ?: providers.gradleProperty("gpr.user").orNull
+                password = System.getenv("GITHUB_TOKEN") ?: providers.gradleProperty("gpr.key").orNull
+            }
+        }
+    }
     publications.withType<MavenPublication> {
         pom {
             name.set("LocCore")
             description.set("Kotlin Multiplatform Localization SDK - LocCore SDK Facade")
-            url.set("https://github.com/localization-sdk/multiplatform-Localization")
+            url.set("https://github.com/imkao0/multiplatform-Localization")
             licenses {
                 license {
                     name.set("The Apache License, Version 2.0")
@@ -92,9 +102,9 @@ publishing {
                 }
             }
             scm {
-                connection.set("scm:git:git://github.com/localization-sdk/multiplatform-Localization.git")
-                developerConnection.set("scm:git:ssh://github.com/localization-sdk/multiplatform-Localization.git")
-                url.set("https://github.com/localization-sdk/multiplatform-Localization")
+                connection.set("scm:git:git://github.com/imkao0/multiplatform-Localization.git")
+                developerConnection.set("scm:git:ssh://github.com/imkao0/multiplatform-Localization.git")
+                url.set("https://github.com/imkao0/multiplatform-Localization")
             }
         }
     }
