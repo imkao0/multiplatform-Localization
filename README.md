@@ -3,6 +3,7 @@
 > **One deterministic engine for locale selection, CLDR fallback, plurals, and string serving across Android, iOS, macOS, and JVM Desktop.**
 
 [![Kotlin Multiplatform](https://img.shields.io/badge/Kotlin-Multiplatform-blue.svg?logo=kotlin)](https://kotlinlang.org/docs/multiplatform.html)
+[![JitPack](https://jitpack.io/v/imkao0/multiplatform-Localization.svg)](https://jitpack.io/#imkao0/multiplatform-Localization)
 [![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
 [![SemVer](https://img.shields.io/badge/Version-1.0.0-orange.svg)](docs/RELEASE.md)
 
@@ -30,32 +31,40 @@ The **Localization SDK** provides a single, pure Kotlin decision engine for mult
 
 | Module | Coordinate | Included Transitively | Description |
 |---|---|---|---|
-| **`LocCompose`** | `com.localization.sdk:LocCompose` | **`LocCore` + `LocCatalog` + `LocCommon`** | Umbrella dependency for Compose Multiplatform apps (`LocalizationProvider`, `localizedString`). |
-| **`LocCore`** | `com.localization.sdk:LocCore` | **`LocCatalog` + `LocCommon`** | Umbrella dependency for Standard Kotlin / KMP apps (`LocalizationInjection`, `StringsManager`). |
-| **`LocRemote`** | `com.localization.sdk:LocRemote` | (Optional) | Optional OTA (Over-The-Air) remote translation overlay loader. |
-| **`locPlugin`** | `com.localization.sdk` | N/A (Gradle Plugin) | Gradle plugin for XML qualification, translation validation (`%1$s`), and `L10n.kt` codegen. |
+| **`LocCompose`** | `com.github.imkao0.multiplatform-Localization:LocCompose` | **`LocCore` + `LocCatalog` + `LocCommon`** | Umbrella dependency for Compose Multiplatform apps (`LocalizationProvider`, `localizedString`). |
+| **`LocCore`** | `com.github.imkao0.multiplatform-Localization:LocCore` | **`LocCatalog` + `LocCommon`** | Umbrella dependency for Standard Kotlin / KMP apps (`LocalizationInjection`, `StringsManager`). |
+| **`LocRemote`** | `com.github.imkao0.multiplatform-Localization:LocRemote` | (Optional) | Optional OTA (Over-The-Air) remote translation overlay loader. |
+| **`locPlugin`** | `com.github.imkao0.localization` | N/A (Gradle Plugin) | Gradle plugin for XML qualification, translation validation (`%1$s`), and `L10n.kt` codegen. |
 
 ---
 
 ## Installation & Setup
 
-### 1. Gradle Plugin & Dependency
+### 1. Add Repository & Dependency
 
-In your `build.gradle.kts`, apply the plugin and include the single umbrella dependency matching your project type:
+In your `settings.gradle.kts`, add the **JitPack** repository:
 
 ```kotlin
-plugins {
-    id("com.localization.sdk") version "1.0.0"
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url = uri("https://jitpack.io") }
+    }
 }
+```
 
+In your app's `build.gradle.kts`, include the single umbrella dependency matching your project type:
+
+```kotlin
 kotlin {
     sourceSets {
         commonMain.dependencies {
             // For Compose Multiplatform projects (Transitively includes LocCore, LocCatalog, and LocCommon):
-            implementation("com.localization.sdk:LocCompose:1.0.0")
+            implementation("com.github.imkao0.multiplatform-Localization:LocCompose:1.0.0")
 
             // OR for Standard Kotlin / KMP projects without Compose:
-            // implementation("com.localization.sdk:LocCore:1.0.0")
+            // implementation("com.github.imkao0.multiplatform-Localization:LocCore:1.0.0")
         }
     }
 }

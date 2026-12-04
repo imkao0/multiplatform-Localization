@@ -4,13 +4,13 @@ plugins {
     `maven-publish`
 }
 
-group = "com.localization.sdk"
+group = "com.github.imkao0"
 version = "1.0.0"
 
 gradlePlugin {
     plugins {
         create("locGradlePlugin") {
-            id = "com.localization.sdk"
+            id = "com.github.imkao0.localization"
             implementationClass = "com.localization.sdk.locplugin.LocalizationPlugin"
             displayName = "Localization SDK Gradle Plugin"
             description = "Gradle plugin for compile-time string key codegen and translation validation"

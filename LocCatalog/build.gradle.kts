@@ -14,7 +14,7 @@ val sharedCompileSdk: Int by rootProject.extra
 val javaVersion: JavaVersion by rootProject.extra
 val coreVersion = providers.gradleProperty("core.version").orElse("1.0.0").get()
 
-group = "com.localization.sdk"
+group = "com.github.imkao0"
 version = coreVersion
 
 kotlin {
