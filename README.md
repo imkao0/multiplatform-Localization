@@ -117,7 +117,7 @@ fun AppUI() {
 - [TESTING.md](docs/TESTING.md) — Test suites, golden calculation rules, and guard verification.
 - [DATA-PROVENANCE.md](docs/DATA-PROVENANCE.md) — Vendored CLDR 49 data provenance and bump runbook.
 - [RELEASE.md](docs/RELEASE.md) — Versioning policies and release runbook.
-- [Playbooks](docs/playbooks/README.md) — Step-by-step recipes for language additions, API changes, CI fixes, and app adoption.
+- [PLAYBOOKS.md](docs/PLAYBOOKS.md) — Step-by-step recipes for language additions, API changes, CI fixes, and app adoption.
 
 ---
 
