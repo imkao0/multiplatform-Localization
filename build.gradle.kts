@@ -17,5 +17,7 @@ plugins {
 
 apiValidation {
     ignoredProjects.add("loc-gradle-plugin")
+    ignoredProjects.add("desktop")
+    ignoredProjects.add("android")
     nonPublicMarkers.add("com.localization.sdk.loccommon.InternalApi")
 }
