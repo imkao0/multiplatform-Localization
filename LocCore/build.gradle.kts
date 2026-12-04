@@ -11,7 +11,7 @@ plugins {
 val sharedMinSdk: Int by rootProject.extra
 val sharedCompileSdk: Int by rootProject.extra
 val javaVersion: JavaVersion by rootProject.extra
-val coreVersion = providers.gradleProperty("core.version").orElse("1.0.0").get()
+val coreVersion = providers.gradleProperty("core.version").orElse("1.0.1").get()
 
 group = "com.github.imkao0"
 version = coreVersion
@@ -69,6 +69,11 @@ android {
     compileOptions {
         sourceCompatibility = javaVersion
         targetCompatibility = javaVersion
+    }
+    publishing {
+        singleVariant("release") {
+            withSourcesJar()
+        }
     }
 }
 

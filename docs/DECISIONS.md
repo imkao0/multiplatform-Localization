@@ -19,6 +19,7 @@ Changing an accepted decision requires an issue, two approvals, and an updated e
 | 011 | A | Formatting delegates to platform ICU/Foundation/java.text **using our resolved locale**; canonical parity is contract, display parity is not | Vendoring CLDR number/date patterns (megabytes, reimplementing ICU) |
 | 012 | A | XLIFF 1.2; placeholders as protected `<x/>`; partial deliveries first-class | XLIFF 2.0 (uneven tool support) |
 | 013 | A | Direction is a decision (common code, vendored); bidi reordering is the renderer's job; mirroring is the app's job | `TextUtils.getLayoutDirectionFromLocale` / `NSLocale.characterDirection` — platforms disagree |
+| 014 | A | Enable AGP `singleVariant("release") { withSourcesJar() }` publishing across KMP modules | Default KMP AGP publishing omitting Android release AAR components for plain Android consumers |
 
 ## Corrections on the record
 
