@@ -7,7 +7,7 @@ import com.localization.sdk.loccommon.LocaleTag
 /**
  * Remote translation overlay model for LocRemote (ADR-009 OTA updates).
  *
- * Security rules (SECURITY.md):
+ * Security rules:
  * 1. Ed25519 signature contract
  * 2. Min-app-version pinning
  * 3. ETag caching

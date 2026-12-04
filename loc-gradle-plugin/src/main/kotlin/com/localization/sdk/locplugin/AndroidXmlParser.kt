@@ -47,7 +47,7 @@ public object AndroidXmlParser {
     }
 
     /**
-     * Hardened XML DocumentBuilderFactory according to SECURITY.md guidelines.
+     * Hardened XML DocumentBuilderFactory: disallows DOCTYPE and external entities.
      */
     private fun createHardenedDocumentBuilderFactory(): DocumentBuilderFactory {
         val factory = DocumentBuilderFactory.newInstance()

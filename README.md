@@ -1,50 +1,77 @@
-# Kotlin Multiplatform Localization SDK
+# Localization SDK
 
-> **One deterministic engine for locale selection, CLDR fallback, plurals, and string serving across Android, iOS, macOS, and JVM Desktop.**
-
-[![Kotlin Multiplatform](https://img.shields.io/badge/Kotlin-Multiplatform-blue.svg?logo=kotlin)](https://kotlinlang.org/docs/multiplatform.html)
-[![JitPack](https://jitpack.io/v/imkao0/multiplatform-Localization.svg)](https://jitpack.io/#imkao0/multiplatform-Localization)
-[![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
-[![SemVer](https://img.shields.io/badge/Version-1.0.0-orange.svg)](docs/RELEASE.md)
-
----
+Core KMP localization engine for the Localization SDK. This repository contains the centralized,
+deterministic localization codebase, implemented using Kotlin Multiplatform (KMP) to support Android,
+iOS, macOS, and JVM Desktop.
 
 ## Overview
 
-The **Localization SDK** provides a single, pure Kotlin decision engine for multiplatform applications. It eliminates platform-level localization divergences (where Android, iOS, and JVM pick different locales or evaluate plurals differently for the same user) by enforcing deterministic CLDR 49 rules, script isolation, and binary-compiled string catalogs.
+The Localization SDK provides a single, pure Kotlin decision engine for locale selection, CLDR parent
+fallback, plural categories, and string serving. It eliminates platform-level localization divergences
+(where Android, iOS, and JVM pick different locales or evaluate plurals differently for the same user)
+by enforcing deterministic CLDR rules and binary-compiled string catalogs.
 
----
+## Main Modules
 
-## Key Features
+This repository is structured into four main modules:
 
-- 🎯 **Pure Multiplatform Core (`commonMain`)**: Zero platform imports (`java.*`, `android.*`, `platform.*`), zero reflection, and zero runtime IO in decision logic.
-- 🌐 **CLDR 49 Parent Fallback**: Correct parent locale chain resolution with script isolation (`zh-Hant -> und`, `sr-Latn -> und`, `hi-Latn -> en-IN`, `pt-MZ -> pt-PT`).
-- 🔢 **CLDR Plural Category Engine**: Full 6-category plural evaluator (`ZERO`, `ONE`, `TWO`, `FEW`, `MANY`, `OTHER`) preserving visible decimal fraction digits ($v$).
-- 📦 **Binary CBOR Catalog Runtime**: Parses Android `strings.xml` at compile-time via Gradle plugin, encodes into chunked Base64 embedded catalogs, and serves strings with zero startup IO.
-- 🎨 **Declarative Compose Multiplatform**: `@Composable` integration (`LocalizationProvider`, `localizedString`, `localizedPlural`) with instant, reactive UI recomposition on locale switch.
-- 🌉 **Strangler App Migration**: `AndroidResourceStringSource` bridge allowing existing Android apps to adopt the SDK incrementally with an unmigrated string ratchet (`inventoryStrings`).
-- 📐 **Bidi & Layout Direction**: Region/script-driven text direction (`LTR` vs `RTL`) and pseudo-locales (`en-XA` layout expansion & `ar-XB` RTL testing).
+### 1. LocCompose
 
----
+**Description**:
+The LocCompose module integrates the SDK with Compose Multiplatform. It exposes `LocalizationProvider`,
+`localizedString`, and `localizedPlural` for reactive UI recomposition on locale switch.
 
-## Architecture & Modules
+**Key Features**:
 
-| Module | Coordinate | Included Transitively | Description |
-|---|---|---|---|
-| **`LocCompose`** | `com.github.imkao0.multiplatform-Localization:LocCompose` | **`LocCore` + `LocCatalog` + `LocCommon`** | Umbrella dependency for Compose Multiplatform apps (`LocalizationProvider`, `localizedString`). |
-| **`LocCore`** | `com.github.imkao0.multiplatform-Localization:LocCore` | **`LocCatalog` + `LocCommon`** | Umbrella dependency for Standard Kotlin / KMP apps (`LocalizationInjection`, `StringsManager`). |
-| **`LocRemote`** | `com.github.imkao0.multiplatform-Localization:LocRemote` | (Optional) | Optional OTA (Over-The-Air) remote translation overlay loader. |
-| **`locPlugin`** | `com.github.imkao0.localization` | N/A (Gradle Plugin) | Gradle plugin for XML qualification, translation validation (`%1$s`), and `L10n.kt` codegen. |
+- Declarative Compose Multiplatform integration
+- Instant UI recomposition on locale change
+- Transitively includes `LocCore`, `LocCatalog`, and `LocCommon`
 
----
+### 2. LocCore
 
-## Installation & Setup
+**Description**:
+The LocCore module is the main facade for standard Kotlin and KMP consumers. It exposes
+`LocalizationInjection` and `StringsManager` for locale selection, plural resolution, and string serving.
 
-### 1. Add Repository & Dependency
+**Key Features**:
 
-In your `settings.gradle.kts`, add the **JitPack** repository:
+- Single initialization entry point (`LocalizationInjection.initialize`)
+- CLDR 49 parent fallback with script isolation
+- Six-category plural engine (`ZERO`, `ONE`, `TWO`, `FEW`, `MANY`, `OTHER`)
+- Transitively includes `LocCatalog` and `LocCommon`
 
-```kotlin
+### 3. LocRemote
+
+**Description**:
+The LocRemote module is an optional overlay that loads remote (OTA) translation catalogs on top of the
+bundled ones.
+
+**Key Features**:
+
+- Optional dependency — not required for local-only usage
+- Ktor-based client for Android, iOS, and Desktop
+
+### 4. locPlugin
+
+**Description**:
+The locPlugin module is a Gradle plugin that validates translations, generates typed `L10n` accessors,
+and compiles `strings.xml` into binary CBOR catalogs at build time.
+
+**Key Features**:
+
+- `strings.xml` → compiled catalog + typed accessors codegen
+- Placeholder validation (`%1$s`) and XLIFF 1.2 import/export
+- Pseudo-locales (`en-XA`, `ar-XB`) for layout and RTL testing
+
+## Installation
+
+### Android
+
+#### Step 1
+
+Add the JitPack repository to your `settings.gradle.kts`:
+
+```kts
 dependencyResolutionManagement {
     repositories {
         google()
@@ -54,23 +81,30 @@ dependencyResolutionManagement {
 }
 ```
 
-In your app's `build.gradle.kts`, include the single umbrella dependency matching your project type:
+#### Step 2
 
-```kotlin
-kotlin {
-    sourceSets {
-        commonMain.dependencies {
-            // For Compose Multiplatform projects (Transitively includes LocCore, LocCatalog, and LocCommon):
-            implementation("com.github.imkao0.multiplatform-Localization:LocCompose:1.0.0")
+Add the dependency to your `build.gradle.kts`:
 
-            // OR for Standard Kotlin / KMP projects without Compose:
-            // implementation("com.github.imkao0.multiplatform-Localization:LocCore:1.0.0")
-        }
-    }
-}
+```kts
+// For Compose Multiplatform projects (includes LocCore, LocCatalog, LocCommon):
+implementation("com.github.imkao0:LocCompose:{tag}")
+
+// OR for standard Kotlin / KMP projects without Compose:
+// implementation("com.github.imkao0:LocCore:{tag}")
 ```
 
-### 2. Initialization & Usage
+### iOS
+
+For iOS, the SDK is provided as an XCFramework. Build it with:
+
+```bash
+./buildTools/buildXCFramework.sh
+```
+
+The frameworks are written to `build/XCFrameworks/release/`. `Package.swift` already declares `LocCore`
+as a binary target pointing at that path, so the package resolves once the framework exists.
+
+## Getting Started
 
 Initialize the SDK container once at application startup:
 
@@ -80,29 +114,18 @@ import com.localization.sdk.loccore.LocalizationInjection
 import com.localization.sdk.generated.BundledCatalog
 import com.localization.sdk.generated.L10n
 
-// Initialize container
 val container = LocalizationInjection.initialize(
     catalogSet = BundledCatalog.INSTANCE,
     defaultLocale = LocaleTag.parse("en")
 )
 
-// Standard Kotlin usage
 val welcomeText = container.stringsManager.getString(L10n.welcome)
 val fileText = container.stringsManager.getPlural(L10n.filesSelected, count = 21, 21)
 ```
 
-### 3. Compose Multiplatform UI
-
-Wrap your top-level Composable in `LocalizationProvider`:
+For Compose Multiplatform UI, wrap your top-level composable:
 
 ```kotlin
-import androidx.compose.material.Text
-import androidx.compose.runtime.Composable
-import com.localization.sdk.loccompose.LocalizationProvider
-import com.localization.sdk.loccompose.localizedString
-import com.localization.sdk.loccompose.localizedPlural
-import com.localization.sdk.generated.L10n
-
 @Composable
 fun AppUI() {
     LocalizationProvider {
@@ -112,23 +135,27 @@ fun AppUI() {
 }
 ```
 
----
+## Release Process
 
-## Documentation Index
+Releases are cut from version tags (`x.y.z`). JitPack builds the artifacts automatically on tag push.
 
-- [AGENTS.md](AGENTS.md) — Repo hard rules, definition of done, and pinned CLDR behaviors.
-- [ARCHITECTURE.md](ARCHITECTURE.md) — Module hierarchy, target matrix, and data flow.
-- [CONTRIBUTING.md](CONTRIBUTING.md) — Contribution workflow, Conventional Commits, and merge commit policies.
-- [SECURITY.md](SECURITY.md) — Hardened XML parsing rules, privacy guarantees, and secret management.
-- [INVARIANTS.md](docs/INVARIANTS.md) — Mechanically enforced invariants (I1–I14).
-- [DECISIONS.md](docs/DECISIONS.md) — Architectural decision record (ADR-001…013).
-- [TESTING.md](docs/TESTING.md) — Test suites, golden calculation rules, and guard verification.
-- [DATA-PROVENANCE.md](docs/DATA-PROVENANCE.md) — Vendored CLDR 49 data provenance and bump runbook.
-- [RELEASE.md](docs/RELEASE.md) — Versioning policies and release runbook.
-- [PLAYBOOKS.md](docs/PLAYBOOKS.md) — Step-by-step recipes for language additions, API changes, CI fixes, and app adoption.
+To verify a release locally and produce the Apple XCFrameworks:
 
----
+```bash
+./buildTools/buildRelease.sh <version>
+```
+
+Then push the tag to trigger the JitPack build:
+
+```bash
+git tag <version> && git push origin <version>
+```
+
+## Contributing
+
+If you see a bug or an enhanceable point, feel free to create an issue so we can discuss it. Please don't
+open a merge request before creating an issue.
 
 ## License
 
-This project is licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for details.
+This project is licensed under the Apache License, Version 2.0. See the [LICENSE](LICENSE) file for details.

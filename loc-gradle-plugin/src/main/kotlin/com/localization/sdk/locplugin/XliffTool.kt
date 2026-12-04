@@ -9,7 +9,7 @@ public object XliffTool {
     private val PLACEHOLDER_REGEX = Regex("""%(\d+\$)?[-#+ 0,(<]*\d*(\.\d+)?([a-zA-Z%])""")
 
     /**
-     * Hardened XML DocumentBuilderFactory according to SECURITY.md guidelines.
+     * Hardened XML DocumentBuilderFactory: disallows DOCTYPE and external entities.
      */
     private fun createHardenedDocumentBuilderFactory(): DocumentBuilderFactory {
         val factory = DocumentBuilderFactory.newInstance()

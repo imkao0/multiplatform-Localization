@@ -10,16 +10,18 @@ One deterministic engine for locale selection, CLDR fallback, plurals, and strin
    `platform.*`, `kotlin.reflect.full` are forbidden. `python3 buildTools/checkPurity.py`
    enforces this. Platform code lives in `androidMain` / `appleMain` / `desktopMain`.
 3. **Never "fix" CLDR-correct behaviour.** See §3 before changing any locale logic.
-4. **Never change public API without `./gradlew apiDump` in the same PR.** See
-   `API-POLICY.md`.
+4. **Never change public API without `./gradlew apiDump` in the same PR.**
 5. **Never squash or rebase-merge.** Merge commits only, titled
-   `type(Scope): Summary (#N)`. See `CONTRIBUTING.md`.
-6. **Never claim verification you did not run.** If you could not run it, say so and add
-   a row to `docs/VERIFICATION-DEBT.md`. This is the repo's most important cultural rule.
-7. **Never implement a non-goal.** Read `docs/LIMITATIONS.md` first. If a task requires
-   one, stop and ask.
-8. **Never add a dependency without an ADR entry.** The catalog lists exactly what is
-   used. See `docs/DECISIONS.md`.
+   `type(Scope): Summary (#N)`.
+6. **Never claim verification you did not run.** If you could not run it, say so and record
+   it in the PR description. This is the repo's most important cultural rule.
+7. **Never implement a non-goal.** Non-goals: machine translation, translation-management
+   UI/backend, styled/attributed text, RTL layout mirroring, bidi reordering, date/time
+   formatting beyond platform formatters, calendar-relative time beyond weeks, OTA updates
+   in core, ordinal plurals, XLIFF 2.0, watchOS/tvOS, iOS method swizzling. If a task
+   requires one, stop and ask.
+8. **Never add a dependency without recording the decision in the PR description.**
+   The catalog lists exactly what is used.
 9. **Never bump one toolchain component alone.** Gradle + Kotlin + AGP move together.
 10. **Never pin a golden from memory.** Compute it from vendored data, or `--report` it
     and record the review.
@@ -28,10 +30,10 @@ One deterministic engine for locale selection, CLDR fallback, plurals, and strin
 
 ```bash
 ./gradlew check                      # all targets, all modules
-./gradlew -p locPlugin test          # plugin (JVM) tests
+./gradlew -p loc-gradle-plugin test  # plugin (JVM) tests
 ./gradlew :LocCommon:desktopTest     # fastest inner loop
 ./gradlew -PwithSamples :samples:desktop:test   # UI recomposition proof
-./verifyEnvironment.sh               # resolves every open VERIFY item
+./buildTools/verifyEnvironment.sh    # resolves every open VERIFY item
 ```
 
 Apple targets require macOS. On Linux they disable themselves
@@ -44,12 +46,15 @@ Apple targets require macOS. On Linux they disable themselves
 | `LocCommon/**/ParentLocales.kt` | `python3 cldr/generate.py` |
 | `LocCommon/**/PluralRulesTable.kt` | `python3 cldr/generate_plurals.py` |
 | `LocCommon/**/RtlLocales.kt` | `python3 cldr/generate_direction.py` |
-| `locPlugin/**/resources/plural-categories.json` | `python3 cldr/generate_plurals.py --categories` |
+| `loc-gradle-plugin/**/resources/plural-categories.json` | `python3 cldr/generate_plurals.py --categories` |
 | `**/BundledCatalog.kt`, `**/L10n.kt` | `./gradlew compileCatalogs` |
-| `LocCatalog/**/GoldenFixture.kt`, `LocCore/**/GoldenFixture.kt` | `./gradlew -p locPlugin generateGoldenFixture` |
+| `LocCatalog/**/GoldenFixture.kt`, `LocCore/**/GoldenFixture.kt` | `./gradlew -p loc-gradle-plugin generateGoldenFixture` |
 | `*/api/*.api` | `./gradlew apiDump` |
 
 CI diffs every one of these. Hand-editing is always detected.
+
+CLDR pin: `49.0.0` from `unicode-org/cldr-json` tag `49.0.0`. To bump, update the pin
+in all three generators together and re-download the JSON files from the new tag.
 
 ## 3. Behaviours that look wrong but are correct
 
@@ -71,20 +76,7 @@ Do not change these. Each is pinned by a test computed from CLDR 49.
 If a test in this table fails, the data or the algorithm changed. Investigate; do not
 adjust the expectation to make it green.
 
-## 4. Where to look
-
-| Question | Document |
-|---|---|
-| Why is it built this way? | `docs/DECISIONS.md` (ADR-001…013) |
-| What must never break? | `docs/INVARIANTS.md` |
-| How do I do X? | `docs/playbooks/` |
-| What does this term mean? | `docs/GLOSSARY.md` |
-| What is out of scope? | `docs/LIMITATIONS.md` |
-| What is unproven? | `docs/VERIFICATION-DEBT.md` |
-| How do I ship? | `docs/RELEASE.md` |
-| How do I bump CLDR? | `docs/DATA-PROVENANCE.md` |
-
-## 5. Definition of done
+## 4. Definition of done
 
 - [ ] Conventional commits, one logical change each
 - [ ] `./gradlew check` green (or the failure explained and recorded)
@@ -92,12 +84,12 @@ adjust the expectation to make it green.
 - [ ] Generated files regenerated, not edited
 - [ ] Docs updated **in this PR** for any behaviour change
 - [ ] New public throwing API carries `@Throws`
-- [ ] Unverified claims recorded in `docs/VERIFICATION-DEBT.md`
+- [ ] Unverified claims recorded in the PR description
 
-## 6. When to stop and ask
+## 5. When to stop and ask
 
 - The task requires a non-goal.
-- Two ADRs conflict.
+- Two recorded decisions conflict.
 - A golden test disagrees with vendored data.
 - You cannot run the verification the change needs.
 
