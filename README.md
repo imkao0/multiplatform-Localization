@@ -3,6 +3,7 @@
 > **One deterministic engine for locale selection, CLDR fallback, plurals, and string serving across Android, iOS, macOS, and JVM Desktop.**
 
 [![Kotlin Multiplatform](https://img.shields.io/badge/Kotlin-Multiplatform-blue.svg?logo=kotlin)](https://kotlinlang.org/docs/multiplatform.html)
+[![JitPack](https://jitpack.io/v/imkao0/multiplatform-Localization.svg)](https://jitpack.io/#imkao0/multiplatform-Localization)
 [![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
 [![SemVer](https://img.shields.io/badge/Version-1.0.0-orange.svg)](docs/RELEASE.md)
 
@@ -28,35 +29,42 @@ The **Localization SDK** provides a single, pure Kotlin decision engine for mult
 
 ## Architecture & Modules
 
-| Module | Coordinate | Description |
-|---|---|---|
-| **`LocCommon`** | `com.localization.sdk:LocCommon` | Pure Kotlin BCP-47 tag model (`LocaleTag`), CLDR fallback chains (`LocaleFallback`), plural category rules (`PluralRules`), direction (`LocaleDirection`), and pseudo-locales (`PseudoLocale`). |
-| **`LocCatalog`** | `com.localization.sdk:LocCatalog` | CBOR catalog schema (`CatalogBundle`), Base64 chunk decoder, and in-memory multi-locale lookup engine (`CatalogSet`). |
-| **`LocCore`** | `com.localization.sdk:LocCore` | SDK facade container (`LocalizationInjection`), positional parameter formatting (`MessageFormat`), active locale state flow (`LocaleManager`), resolution facade (`StringsManager`), and platform ports. |
-| **`LocCompose`** | `com.localization.sdk:LocCompose` | Compose Multiplatform provider (`LocalizationProvider`) and composable accessors (`localizedString`, `localizedPlural`). |
-| **`LocRemote`** | `com.localization.sdk:LocRemote` | Optional OTA (Over-The-Air) remote translation overlay loader with zero core network dependency. |
-| **`locPlugin`** | `com.localization.sdk` | Gradle plugin for Android XML qualifier normalization, translation validation (`%1$s`), catalog compilation, and `L10n.kt` codegen. |
+| Module | Coordinate | Included Transitively | Description |
+|---|---|---|---|
+| **`LocCompose`** | `com.github.imkao0.multiplatform-Localization:LocCompose` | **`LocCore` + `LocCatalog` + `LocCommon`** | Umbrella dependency for Compose Multiplatform apps (`LocalizationProvider`, `localizedString`). |
+| **`LocCore`** | `com.github.imkao0.multiplatform-Localization:LocCore` | **`LocCatalog` + `LocCommon`** | Umbrella dependency for Standard Kotlin / KMP apps (`LocalizationInjection`, `StringsManager`). |
+| **`LocRemote`** | `com.github.imkao0.multiplatform-Localization:LocRemote` | (Optional) | Optional OTA (Over-The-Air) remote translation overlay loader. |
+| **`locPlugin`** | `com.github.imkao0.localization` | N/A (Gradle Plugin) | Gradle plugin for XML qualification, translation validation (`%1$s`), and `L10n.kt` codegen. |
 
 ---
 
 ## Installation & Setup
 
-### 1. Gradle Plugin & Dependencies
+### 1. Add Repository & Dependency
 
-Add the plugin and dependencies to `build.gradle.kts`:
+In your `settings.gradle.kts`, add the **JitPack** repository:
 
 ```kotlin
-plugins {
-    id("com.localization.sdk") version "1.0.0"
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url = uri("https://jitpack.io") }
+    }
 }
+```
 
+In your app's `build.gradle.kts`, include the single umbrella dependency matching your project type:
+
+```kotlin
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("com.localization.sdk:LocCommon:1.0.0")
-            implementation("com.localization.sdk:LocCatalog:1.0.0")
-            implementation("com.localization.sdk:LocCore:1.0.0")
-            implementation("com.localization.sdk:LocCompose:1.0.0")
+            // For Compose Multiplatform projects (Transitively includes LocCore, LocCatalog, and LocCommon):
+            implementation("com.github.imkao0.multiplatform-Localization:LocCompose:1.0.0")
+
+            // OR for Standard Kotlin / KMP projects without Compose:
+            // implementation("com.github.imkao0.multiplatform-Localization:LocCore:1.0.0")
         }
     }
 }
